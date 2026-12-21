@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Les laïquistes</string>
+    <string name="url_jeu" translatable="false">https://vincentferrand-alt.github.io/les-laiquistes/</string>
+    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://vincentferrand-alt.github.io\"}}]</string>
+    <color name="fond">#120a24</color>
+    <color name="theme">#2d1b4e</color>
+    <style name="Lancement" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>

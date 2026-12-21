@@ -1,0 +1,23 @@
+// Coque Android : elle ouvre le jeu en ligne en plein écran (« Trusted Web Activity »).
+plugins { id 'com.android.application' }
+android {
+    namespace 'io.github.vincentferrand_alt.laiquistes'
+    compileSdk 35
+    defaultConfig {
+        // Identifiant définitif de l'application : ne jamais le changer.
+        applicationId 'io.github.vincentferrand_alt.laiquistes'
+        minSdk 23
+        targetSdk 35
+        // À augmenter à chaque nouvel APK (pas à chaque version du jeu).
+        versionCode 1
+        versionName '1.0.0'
+    }
+    // L'APK sort NON signé : la clé reste chez Vincent, jamais sur GitHub.
+    buildTypes { release { minifyEnabled false } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }

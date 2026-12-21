@@ -1,0 +1,6 @@
+# Android
+android/.gradle/
+android/**/build/
+*.keystore
+*.jks
+*.apk
