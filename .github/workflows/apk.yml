@@ -5,7 +5,7 @@ on:
   pull_request:
     paths: ['android/**', '.github/workflows/apk.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -27,3 +27,8 @@ jobs:
           cp "$BT/lib/apksigner.jar" sortie/
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: sortie/, retention-days: 7 }
+      - name: Dépôt provisoire de l'APK non signé
+        run: |
+          cd sortie && git init -q -b apk-sortie && git add -A
+          git -c user.name=robot -c user.email=robot@users.noreply.github.com commit -qm "APK non signé (provisoire)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk-sortie
